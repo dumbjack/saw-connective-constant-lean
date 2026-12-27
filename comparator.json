@@ -4,5 +4,10 @@
   "theorem_names": [
     "SelfAvoidingWalk.tendsto_connectiveConstant_integerLattice"
   ],
-  "enable_nanoda": false
+  "enable_nanoda": false,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
 }
