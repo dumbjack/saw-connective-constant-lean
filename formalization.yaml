@@ -1,0 +1,80 @@
+version: v0.4
+project:
+  name: Existence of the Connective Constant for Self-Avoiding Walks on Z^d
+  description: Lean 4 formalization by Gemini Neon of SelfAvoidingWalk.tendsto_connectiveConstant_integerLattice
+    from google-deepmind/formal-conjectures, proving that c_n(Z^d)^(1/n) converges to the
+    connective constant mu(Z^d) for every dimension d via submultiplicativity c_{m+n} <= c_m c_n
+    and Fekete's subadditive lemma (Hammersley and Morton 1954).
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.CO
+  - math.PR
+  msc2020:
+  - 82B41
+  - 05A16
+sources:
+- title: Poor man's Monte Carlo
+  authors:
+  - John M. Hammersley
+  - K. W. Morton
+  location: J. R. Stat. Soc. B 16 (1954), 23–38
+  type: paper
+  relationship: formalizes
+  note: Classical proof of the existence of the connective constant via submultiplicativity and Fekete's lemma.
+- title: The Self-Avoiding Walk
+  authors:
+  - Neal Madras
+  - Gordon Slade
+  location: Birkhäuser (1993)
+  type: book
+  relationship: background
+  note: Standard reference for self-avoiding walks and connective constants on Z^d.
+- title: google-deepmind/formal-conjectures (FormalConjectures/Wikipedia/SelfAvoidingWalk.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/Wikipedia/SelfAvoidingWalk.lean
+  type: other
+  relationship: adapts
+  note: 'Source of the target statement(s): SelfAvoidingWalk.tendsto_connectiveConstant_integerLattice.'
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/Wikipedia/SelfAvoidingWalk.lean
+  relationship: adapts
+  note: Adapted the statement(s) of SelfAvoidingWalk.tendsto_connectiveConstant_integerLattice for the standalone challenge.
+status:
+  scope: "Lean 4 formalization by Gemini Neon of SelfAvoidingWalk.tendsto_connectiveConstant_integerLattice
+    from google-deepmind/formal-conjectures, proving convergence of c_n(Z^d)^(1/n) to the connective
+    constant for every dimension d."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development, debugging, and verification
+    tool_setup: Lean 4.36.0 with Mathlib, Lake, standalone lean -o re-compilation,
+      axiom checks, and pp.all statement parity checks.
+  notes: Formalized by Gemini Neon under the direction of 洪浩淼 (Hong Haomiao, @dumbjack),
+    who maintains this repository. No independent human review of the proof is claimed.
+review:
+  status: agent-reviewed
+  notes: Independent Lean 4.36.0 re-compilation (lake env lean -o and lake build Challenge
+    Solution), axiom checks, and pp.all target type parity checks passed. No independent
+    human review is claimed.
+alignment:
+  namespace: SelfAvoidingWalk
+  statements:
+  - name: tendsto_connectiveConstant_integerLattice
+    status: exact
+    note: Target declaration checked against FormalConjectures/Wikipedia/SelfAvoidingWalk.lean.

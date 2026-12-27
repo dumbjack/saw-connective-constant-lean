@@ -1,0 +1,8 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SelfAvoidingWalk.tendsto_connectiveConstant_integerLattice"
+  ],
+  "enable_nanoda": false
+}
